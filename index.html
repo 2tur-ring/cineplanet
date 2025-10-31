@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CinePlanet — Filmes, Séries e Animes (pt-BR)</title>
+  <meta name="description" content="CinePlanet — Assista filmes, séries e animes online. PWA instalável.">
+  <meta name="robots" content="index, follow">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#07132a">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="/assets/icons/logo-cineplanet.svg" alt="CinePlanet logo" class="logo">
+      <div class="brand-text"><span class="title">CinePlanet</span><small class="tag">Filmes · Séries · Animes</small></div>
+    </div>
+    <nav class="header-actions">
+      <input id="searchInput" placeholder="Procurar títulos..." aria-label="Pesquisar">
+      <a href="/download.html" class="btn-download">Baixar App</a>
+      <button id="themeToggle" aria-label="Alternar tema">🌗</button>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="with-bg">
+    <section class="hero" aria-hidden="true">
+      <div class="hero-overlay">
+        <h2>Bem-vindo ao CinePlanet</h2>
+        <p>Explore filmes, séries e animes. Instale o app e assista onde quiser.</p>
+      </div>
+    </section>
+
+    <section class="controls filters" aria-label="Filtros">
+      <select id="filterType" aria-label="Filtrar por tipo">
+        <option value="all">Todos</option>
+        <option value="filme">Filmes</option>
+        <option value="serie">Séries</option>
+        <option value="anime">Animes</option>
+      </select>
+      <select id="sortBy" aria-label="Ordenar por">
+        <option value="popular">Mais populares</option>
+        <option value="recent">Mais recentes</option>
+        <option value="alpha">A-Z</option>
+      </select>
+    </section>
+
+    <section class="grid-filmes" id="listaFilmes" aria-live="polite" aria-label="Catálogo">
+      <!-- Renderizado dinamicamente -->
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2025 CinePlanet — Demo pt-BR</p>
+  </footer>
+
+  <script src="/js/config-loader.js"></script>
+  <script src="/js/tmdb.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/player.js"></script>
+  <script src="/js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

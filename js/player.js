@@ -1,0 +1,1 @@
+function mountPlayer(containerSelector, videoUrl){const container=document.querySelector(containerSelector);if(!container) return;container.innerHTML = videoUrl ? `<iframe width="100%" height="480" src="${videoUrl}" frameborder="0" allowfullscreen></iframe>` : '<div style="padding:1rem">Trailer não disponível.</div>';}

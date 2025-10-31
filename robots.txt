@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cineplanet.vercel.app/sitemap.xml

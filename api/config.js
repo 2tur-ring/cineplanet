@@ -1,0 +1,1 @@
+module.exports = (req, res) => { res.json({ TMDB_API_KEY: process.env.TMDB_API_KEY || '' }); };

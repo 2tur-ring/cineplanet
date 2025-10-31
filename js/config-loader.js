@@ -1,0 +1,1 @@
+(async function(){try{const r=await fetch('/api/config');window.__tmdbConfig = r.ok?await r.json():{};}catch(e){window.__tmdbConfig={};}})();
